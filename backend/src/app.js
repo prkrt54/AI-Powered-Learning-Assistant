@@ -6,6 +6,12 @@ import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import documentRoutes from "./routes/document.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
+import quizRoutes from "./routes/quiz.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
+import {
+    notFound,
+    errorHandler
+} from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -51,5 +57,13 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/quizzes", quizRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+
+// Handle undefined routes
+app.use(notFound);
+
+// Centralized error handler (must be last)
+app.use(errorHandler);
 
 export default app;

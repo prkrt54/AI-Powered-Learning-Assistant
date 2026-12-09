@@ -1,14 +1,21 @@
 
 import Document from "../models/document.model.js";
-import { uploadDocument } from "../services/storage.service.js";
-import { extractPDFData } from "../services/pdf.service.js";
-import { deleteDocument as deleteStorageFile } from "../services/storage.service.js";
+import Chat from "../models/chat.model.js";
+import Quiz from "../models/quiz.model.js";
+import QuizAttempt from "../models/quizAttempt.model.js";
 
+import {
+    uploadDocument,
+    deleteDocument as deleteStorageFile,
+} from "../services/storage.service.js";
+
+import { extractPDFData } from "../services/pdf.service.js";
+
+// Upload PDF
 export const uploadPDF = async (req, res) => {
     let uploadedFile = null;
 
     try {
-        // Check whether file exists
         if (!req.file) {
             return res.status(400).json({
                 success: false,
@@ -16,17 +23,15 @@ export const uploadPDF = async (req, res) => {
             });
         }
 
-        // Extract PDF text
         const { extractedText, pageCount } =
             await extractPDFData(req.file.buffer);
 
-        // Upload PDF to ImageKit
         uploadedFile = await uploadDocument(req.file);
 
-        // Create document record in MongoDB
         const document = await Document.create({
             user: req.user.id,
-            title: req.body.title?.trim() ||
+            title:
+                req.body.title?.trim() ||
                 req.file.originalname.replace(/\.pdf$/i, ""),
             originalName: req.file.originalname,
             fileUrl: uploadedFile.fileUrl,
@@ -52,9 +57,7 @@ export const uploadPDF = async (req, res) => {
                 createdAt: document.createdAt,
             },
         });
-
     } catch (error) {
-        // Remove uploaded file if database saving fails
         if (uploadedFile?.fileId) {
             try {
                 await deleteStorageFile(uploadedFile.fileId);
@@ -75,6 +78,7 @@ export const uploadPDF = async (req, res) => {
     }
 };
 
+// Get all documents
 export const getDocuments = async (req, res) => {
     try {
         const documents = await Document.find({
@@ -98,11 +102,12 @@ export const getDocuments = async (req, res) => {
     }
 };
 
+// Get document by ID
 export const getDocumentById = async (req, res) => {
     try {
         const { documentId } = req.params;
 
-        if (!documentId.match(/^[0-9a-fA-F]{24}$/)) {
+        if (!/^[0-9a-fA-F]{24}$/.test(documentId)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid document ID",
@@ -135,11 +140,12 @@ export const getDocumentById = async (req, res) => {
     }
 };
 
+// Delete document and associated data
 export const deleteDocument = async (req, res) => {
     try {
         const { documentId } = req.params;
 
-        if (!documentId.match(/^[0-9a-fA-F]{24}$/)) {
+        if (!/^[0-9a-fA-F]{24}$/.test(documentId)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid document ID",
@@ -158,6 +164,32 @@ export const deleteDocument = async (req, res) => {
             });
         }
 
+        // Find quizzes associated with this document
+        const quizzes = await Quiz.find({
+            document: document._id,
+            user: req.user.id,
+        }).select("_id");
+
+        const quizIds = quizzes.map((quiz) => quiz._id);
+
+        // Delete associated quiz attempts
+        await QuizAttempt.deleteMany({
+            quiz: { $in: quizIds },
+            user: req.user.id,
+        });
+
+        // Delete associated quizzes
+        await Quiz.deleteMany({
+            document: document._id,
+            user: req.user.id,
+        });
+
+        // Delete associated AI chats
+        await Chat.deleteMany({
+            document: document._id,
+            user: req.user.id,
+        });
+
         // Delete PDF from ImageKit
         await deleteStorageFile(document.storageFileId);
 
@@ -166,7 +198,7 @@ export const deleteDocument = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            message: "Document deleted successfully",
+            message: "Document and all associated data deleted successfully",
         });
     } catch (error) {
         console.error("Delete document error:", error.message);
@@ -178,12 +210,13 @@ export const deleteDocument = async (req, res) => {
     }
 };
 
+// Update document title
 export const updateDocument = async (req, res) => {
     try {
         const { documentId } = req.params;
         const { title } = req.body;
 
-        if (!documentId.match(/^[0-9a-fA-F]{24}$/)) {
+        if (!/^[0-9a-fA-F]{24}$/.test(documentId)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid document ID",
@@ -238,11 +271,15 @@ export const updateDocument = async (req, res) => {
     }
 };
 
+// Search documents
 export const searchDocuments = async (req, res) => {
     try {
         const { search } = req.query;
 
-        if (!search || !search.trim()) {
+        if (
+            typeof search !== "string" ||
+            !search.trim()
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Search query is required",
