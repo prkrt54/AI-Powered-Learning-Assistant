@@ -1,32 +1,39 @@
 :root {
-  /* Primary Colors */
-  --color-primary: #16a085;
-  --color-primary-dark: #12806b;
-  --color-primary-light: #e8f7f3;
+  /* Brand Colors */
+  --color-primary: #0f8b75;
+  --color-primary-dark: #0b705f;
+  --color-primary-light: #e8f5f1;
 
-  /* Background Colors */
-  --color-background: #f8faf9;
+  /* Backgrounds */
+  --color-background: #f7f8fa;
   --color-surface: #ffffff;
+  --color-surface-secondary: #f9fafb;
 
-  /* Text Colors */
-  --color-text: #1f2937;
-  --color-text-secondary: #6b7280;
+  /* Typography */
+  --color-text: #182230;
+  --color-text-secondary: #667085;
+  --color-text-muted: #98a2b3;
 
-  /* Border & Status */
-  --color-border: #e5e7eb;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-  --color-warning: #f59e0b;
+  /* Borders */
+  --color-border: #e6e9ee;
+  --color-border-light: #f0f1f4;
+
+  /* Status Colors */
+  --color-success: #16845b;
+  --color-danger: #d64545;
+  --color-warning: #d99a27;
 
   /* Layout */
   --sidebar-width: 250px;
   --header-height: 70px;
 
-  /* Effects */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.05);
+  --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.07);
 
+  /* Border Radius */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }

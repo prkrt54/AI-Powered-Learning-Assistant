@@ -1,0 +1,115 @@
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-right: 1px solid #e9edf2;
+}
+
+/* Brand */
+.sidebar-logo {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  border-bottom: 1px solid #e9edf2;
+  color: #172b3a;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.sidebar-logo svg {
+  width: 39px;
+  height: 39px;
+  padding: 9px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f8b75, #35b6a0);
+  color: #ffffff;
+}
+
+/* Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 30px 15px;
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: #697586;
+  font-size: 13px;
+  font-weight: 550;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: #f1f7f6;
+  color: #087f70;
+}
+
+.sidebar-link:hover svg {
+  transform: translateX(2px);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(100deg, #e5f5f0, #eff9f6);
+  color: #087f70;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #0f9b83;
+}
+
+.sidebar-link.active svg {
+  color: #0f927d;
+}
+
+/* Logout */
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: auto 15px 22px;
+  min-height: 45px;
+  padding: 0 14px;
+  border: 1px solid #f5e5e5;
+  border-radius: 10px;
+  background: #fff8f8;
+  color: #d04f55;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+  background: #ffeded;
+  border-color: #f3d0d0;
+}
+
+.sidebar-logout svg {
+  width: 18px;
+  height: 18px;
+}

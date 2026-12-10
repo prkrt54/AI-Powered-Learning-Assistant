@@ -1,0 +1,131 @@
+
+.dashboard-header {
+  height: var(--header-height);
+  width: calc(100% - var(--sidebar-width));
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: none;
+  backdrop-filter: blur(12px);
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Notification */
+.notification-button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #667085;
+  transition: all 0.2s ease;
+}
+
+.notification-button:hover {
+  background: #eaf6f2;
+  border-color: #cce9df;
+  color: var(--color-primary);
+}
+
+.notification-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #0f9b83;
+}
+
+/* User Profile */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 1px solid #e9edf2;
+}
+
+.header-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9eee7;
+  border-radius: 13px;
+  background: #08cab0;
+  color: white;
+}
+
+.header-avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 115px;
+}
+
+.header-user-name {
+  color: #243447;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.header-user-email {
+  color: #84909f;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .header-right {
+    gap: 13px;
+  }
+
+  .header-user {
+    gap: 8px;
+    padding-left: 12px;
+  }
+
+  .header-user-info {
+    min-width: auto;
+  }
+
+  .header-user-email {
+    display: none;
+  }
+}
