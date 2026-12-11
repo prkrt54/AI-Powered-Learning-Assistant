@@ -8,6 +8,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import Documents from "./pages/documents/Documents";
 import Quizzes from "./pages/quizzes/Quizzes";
 import DocumentDetails from "./pages/documents/DocumentDetails";
+import Profile from "./pages/profile/Profile";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="/documents" element={<Documents />} />
             <Route path="/documents/:id" element={<DocumentDetails />} />
             <Route path="/quizzes" element={<Quizzes />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Route>
 

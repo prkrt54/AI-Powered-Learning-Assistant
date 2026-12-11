@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -19,6 +20,8 @@ const Documents = () => {
   const [error, setError] = useState("");
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [documentToDelete, setDocumentToDelete] = useState(null);
+  const [deletingDocument, setDeletingDocument] = useState(false);
 
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
@@ -89,6 +92,32 @@ const Documents = () => {
     }
   };
 
+  // Delete Document
+  const handleDeleteDocument = async () => {
+    if (!documentToDelete) return;
+
+    setDeletingDocument(true);
+    setError("");
+
+    try {
+      await api.delete(`/documents/${documentToDelete._id}`);
+
+      setDocuments((prevDocuments) =>
+        prevDocuments.filter(
+          (doc) => doc._id !== documentToDelete._id,
+        ),
+      );
+
+      setDocumentToDelete(null);
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Failed to delete document.",
+      );
+    } finally {
+      setDeletingDocument(false);
+    }
+  };
+
   const filteredDocuments = documents.filter((document) =>
     (document.title || document.originalName || "")
       .toLowerCase()
@@ -102,6 +131,48 @@ const Documents = () => {
 
   return (
     <div className="documents-page">
+
+      {/* Delete Document Confirmation Modal */}
+      {documentToDelete && (
+        <div className="delete-document-overlay">
+          <div className="delete-document-modal">
+            <div className="delete-document-icon">
+              <Trash2 size={25} />
+            </div>
+
+            <h2>Delete Document?</h2>
+
+            <p>
+              Are you sure you want to delete{" "}
+              <strong>
+                {documentToDelete.title ||
+                  documentToDelete.originalName}
+              </strong>
+              ? This will also remove its associated chats and quizzes.
+            </p>
+
+            <div className="delete-document-actions">
+              <button
+                className="delete-document-cancel"
+                onClick={() => setDocumentToDelete(null)}
+                disabled={deletingDocument}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="delete-document-confirm"
+                onClick={handleDeleteDocument}
+                disabled={deletingDocument}
+              >
+                {deletingDocument ? "Deleting..." : "Delete Document"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Upload Modal */}
       {isUploadModalOpen && (
         <div className="upload-modal-overlay">
           <div className="upload-modal">
@@ -115,21 +186,15 @@ const Documents = () => {
               {selectedFile ? (
                 <>
                   <FileText size={42} />
-
                   <h3>{selectedFile.name}</h3>
-
                   <p>{(selectedFile.size / 1024).toFixed(1)} KB</p>
-
                   <span>PDF selected successfully</span>
                 </>
               ) : (
                 <>
                   <FileText size={38} />
-
                   <h3>Choose a PDF file</h3>
-
                   <p>Click here to browse files from your device</p>
-
                   <span>PDF files only</span>
                 </>
               )}
@@ -223,7 +288,10 @@ const Documents = () => {
                 <button
                   className="document-delete"
                   title="Delete document"
-                  disabled
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDocumentToDelete(document);
+                  }}
                 >
                   <Trash2 size={16} />
                 </button>

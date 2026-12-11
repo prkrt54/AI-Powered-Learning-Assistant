@@ -87,10 +87,32 @@ export const getDocuments = async (req, res) => {
             .select("-extractedText")
             .sort({ createdAt: -1 });
 
+        // Find quizzes associated with these documents
+        const quizzes = await Quiz.find({
+            user: req.user.id,
+            document: { $in: documents.map((doc) => doc._id) },
+        }).select("document");
+
+        // Count quizzes for each document
+        const quizCountMap = {};
+
+        quizzes.forEach((quiz) => {
+            const documentId = quiz.document.toString();
+
+            quizCountMap[documentId] =
+                (quizCountMap[documentId] || 0) + 1;
+        });
+
+        // Attach quiz count to each document
+        const documentsWithQuizCount = documents.map((document) => ({
+            ...document.toObject(),
+            quizCount: quizCountMap[document._id.toString()] || 0,
+        }));
+
         return res.status(200).json({
             success: true,
             count: documents.length,
-            documents,
+            documents: documentsWithQuizCount,
         });
     } catch (error) {
         console.error("Get documents error:", error.message);
@@ -296,10 +318,29 @@ export const searchDocuments = async (req, res) => {
             .select("-extractedText")
             .sort({ createdAt: -1 });
 
+        const quizzes = await Quiz.find({
+            user: req.user.id,
+            document: { $in: documents.map((doc) => doc._id) },
+        }).select("document");
+
+        const quizCountMap = {};
+
+        quizzes.forEach((quiz) => {
+            const documentId = quiz.document.toString();
+
+            quizCountMap[documentId] =
+                (quizCountMap[documentId] || 0) + 1;
+        });
+
+        const documentsWithQuizCount = documents.map((document) => ({
+            ...document.toObject(),
+            quizCount: quizCountMap[document._id.toString()] || 0,
+        }));
+
         return res.status(200).json({
             success: true,
             count: documents.length,
-            documents,
+            documents: documentsWithQuizCount,
         });
     } catch (error) {
         console.error("Search documents error:", error.message);

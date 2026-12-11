@@ -587,3 +587,121 @@
     padding: 25px 20px;
   }
 }
+
+/* Delete Document Confirmation Modal */
+
+.delete-document-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(5px);
+  animation: deleteFadeIn 0.2s ease;
+}
+
+.delete-document-modal {
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  animation: deleteSlideUp 0.25s ease;
+}
+
+.delete-document-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #fff0f0;
+  color: #dc4545;
+}
+
+.delete-document-modal h2 {
+  margin-bottom: 12px;
+  color: #182230;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.delete-document-modal p {
+  margin-bottom: 28px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.delete-document-modal p strong {
+  color: #344054;
+}
+
+.delete-document-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.delete-document-actions button {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.delete-document-cancel {
+  border: 1px solid #e4e7ec;
+  background: #ffffff;
+  color: #475467;
+}
+
+.delete-document-cancel:hover {
+  background: #f8fafc;
+}
+
+.delete-document-confirm {
+  border: 1px solid #dc4545;
+  background: #dc4545;
+  color: #ffffff;
+}
+
+.delete-document-confirm:hover {
+  background: #c93636;
+}
+
+.delete-document-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes deleteFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes deleteSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-document-modal {
+    padding: 25px 20px;
+  }
+}
