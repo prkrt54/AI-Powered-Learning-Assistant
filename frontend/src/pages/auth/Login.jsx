@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, BookOpen } from "lucide-react";
+import { Eye, EyeOff, BrainCircuit, } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import "./Auth.css";
 
@@ -31,9 +31,9 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-logo">
           <div className="auth-logo-icon">
-            <BookOpen size={25} />
+            <BrainCircuit size={25} />
           </div>
-          <span>LearnMate</span>
+          <span>AI Learning Assistant</span>
         </div>
 
         <div className="auth-heading">

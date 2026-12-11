@@ -5,7 +5,7 @@ import {
   ClipboardList,
   UserRound,
   LogOut,
-  BookOpen,
+  BrainCircuit,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -23,7 +23,7 @@ const Sidebar = () => {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <BookOpen size={23} />
+        <BrainCircuit size={23} />
         <span>AI Learning Assistant</span>
       </div>
 
