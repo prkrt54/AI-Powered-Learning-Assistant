@@ -1,5 +1,11 @@
 # AI-Powered Learning Assistant (LearnMate)
 
+![React](https://img.shields.io/badge/React-2026-blue?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green?logo=node.js)
+![Express.js](https://img.shields.io/badge/Express.js-Framework-black?logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb)
+![Gemini AI](https://img.shields.io/badge/Gemini-AI-orange?logo=googlegemini)
+
 An AI-powered learning platform that helps users understand and learn from their PDF documents. Upload study materials, interact with AI, generate summaries, explore topics, and create quizzes — all in one place.
 
 ## Live Demo
